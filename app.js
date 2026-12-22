@@ -371,7 +371,7 @@
     c.addEventListener('dblclick', e => { e.preventDefault(); resetZoom(c); });
     c.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      c.setPointerCapture(e.pointerId);
+      try { c.setPointerCapture(e.pointerId); } catch (err) { /* capture optional */ }
       pts.set(e.pointerId, { x:e.clientX, y:e.clientY });
       const s = zoomOf(c);
       if (pts.size === 1) {
