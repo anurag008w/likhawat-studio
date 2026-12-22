@@ -454,10 +454,13 @@ window.Render = (() => {
       ctx.restore();
     });
     if (cfg.author) {
-      const a = Math.max(26 * u, s * .4);
-      ctx.font = `700 ${a}px "Manrope", "Noto Sans Devanagari", sans-serif`;
+      let a = Math.max(26 * u, s * .4);
+      const label = '— ' + cfg.author, fontAt = z => `700 ${z}px "Manrope", "Noto Sans Devanagari", sans-serif`;
+      ctx.font = fontAt(a);
+      const tw = ctx.measureText(label).width;   // lamba naam kinare se bahar na jaye
+      if (tw > W * .9) { a = a * (W * .9 / tw); ctx.font = fontAt(a); }
       ctx.fillStyle = colors.text;
-      ctx.fillText('— ' + cfg.author, W / 2 + dx, top + step * lines.length + Math.max(s * .55, a * 1.6) + dy);
+      ctx.fillText(label, W / 2 + dx, top + step * lines.length + Math.max(s * .55, a * 1.6) + dy);
     }
   }
 
@@ -571,10 +574,14 @@ window.Render = (() => {
     }
 
     if (cfg.author) {
-      const s = authorSize(), ay2 = y + body.h + s * 1.9;
+      let s = authorSize();
       const label = d === 'split' ? cfg.author : '— ' + cfg.author;
-      ctx.font = `normal ${cfg.weight >= 700 ? 500 : 400} ${s}px ${stack(cfg.font === 'Instrument Serif' || cfg.font === 'Space Grotesk' ? 'Manrope' : cfg.font)}`;
-      const w = ctx.measureText(label).width;
+      const fontAt = z => `normal ${cfg.weight >= 700 ? 500 : 400} ${z}px ${stack(cfg.font === 'Instrument Serif' || cfg.font === 'Space Grotesk' ? 'Manrope' : cfg.font)}`;
+      ctx.font = fontAt(s);
+      let w = ctx.measureText(label).width;
+      const wMax = Math.min(W * .9, Math.max(max, W * .55));
+      if (w > wMax) { s = Math.max(W * .012, s * (wMax / w)); ctx.font = fontAt(s); w = ctx.measureText(label).width; }  // lamba naam fit karo
+      const ay2 = y + body.h + s * 1.9;
       const lx = align === 'right' ? x + max - w : align === 'left' ? (d === 'margin' ? x + max - w : x) : cx - w / 2;
       if (d === 'split') { ctx.fillRect(lx, ay2 - s * 1.25, 90 * u, thin * 1.5); }
       ctx.fillStyle = rgba(colors.text, .68); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
