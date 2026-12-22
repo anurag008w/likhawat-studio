@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likhawat Wallpaper Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%238b9cff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%234a35c9%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27url%28%23g%29%27/%3E%3Cg%20transform%3D%27rotate%28-6%2032%2032%29%27%3E%3Crect%20x%3D%2712%27%20y%3D%2715%27%20width%3D%2738%27%20height%3D%279%27%20rx%3D%273%27%20fill%3D%27%23fff%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2728%27%20width%3D%2730%27%20height%3D%279%27%20rx%3D%273%27%20fill%3D%27%23fff%27%20opacity%3D%27.6%27/%3E%3Crect%20x%3D%2713%27%20y%3D%2741%27%20width%3D%2736%27%20height%3D%279%27%20rx%3D%273%27%20fill%3D%27%23ffd23f%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#f3f4f6;--panel:#fff;--soft:#f4f5f7;--hover:#ebedf1;--line:#e3e5ea;--line2:#cfd3da;--ink:#14161a;--muted:#656c79;--acc:#2f49d1;--acc-ink:#fff;--acc-soft:#e9edfc;--stage:#e9ebef;--grid:#d3d7de;--shadow:0 18px 40px -18px rgba(20,24,40,.45);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0f11;--panel:#16171a;--soft:#1e2024;--hover:#272a2f;--line:#27292e;--line2:#3a3d44;--ink:#eceef1;--muted:#979da8;--acc:#8497ff;--acc-ink:#0d0e12;--acc-soft:#22273f;--stage:#0b0c0e;--grid:#22242a;--shadow:0 18px 40px -18px #000;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e0f11;--panel:#16171a;--soft:#1e2024;--hover:#272a2f;--line:#27292e;--line2:#3a3d44;--ink:#eceef1;--muted:#979da8;--acc:#8497ff;--acc-ink:#0d0e12;--acc-soft:#22273f;--stage:#0b0c0e;--grid:#22242a;--shadow:0 18px 40px -18px #000;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 13px/1.45 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-both" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="10" rx="1.5"/><path d="M1 19h15"/><rect x="17" y="8" width="6" height="12" rx="1.5"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 4h4v4"/><path d="M4 20 20 4"/><path d="M16 20h4v-4"/><path d="m15 15 5 5"/><path d="m4 4 5 5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></symbol>
+  <symbol id="i-center" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M5.500 18h13"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M7 18h13"/></symbol>
+  <symbol id="i-strike" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M16 6.500C15 5.500 13.500 5 12 5 9.800 5 8 6.200 8 8c0 1.500 1 2.400 3 3"/><path d="M8 17.500c1 1 2.500 1.500 4 1.500 2.300 0 4-1.200 4-3 0-.800-.200-1.400-.700-2"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="m9 11 6-6 4 4-6 6z"/><path d="m9 11-2 6 6-2"/><path d="M4 21h16"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-head" viewBox="0 0 24 24"><path d="M6 5v14M18 5v14M6 12h12"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 5v14"/><path d="M10 8h10M10 12h10M10 16h7"/></symbol>
+  <symbol id="i-block" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9-3 3 3 3M14 9l3 3-3 3"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%238b9cff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%234a35c9%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27url%28%23g%29%27/%3E%3Cg%20transform%3D%27rotate%28-6%2032%2032%29%27%3E%3Crect%20x%3D%2712%27%20y%3D%2715%27%20width%3D%2738%27%20height%3D%279%27%20rx%3D%273%27%20fill%3D%27%23fff%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2728%27%20width%3D%2730%27%20height%3D%279%27%20rx%3D%273%27%20fill%3D%27%23fff%27%20opacity%3D%27.6%27/%3E%3Crect%20x%3D%2713%27%20y%3D%2741%27%20width%3D%2736%27%20height%3D%279%27%20rx%3D%273%27%20fill%3D%27%23ffd23f%27/%3E%3C/g%3E%3C/svg%3E" alt="" width="30" height="30"><h1>Likhawat</h1><span>wallpaper studio</span></div>
+  <div class="seg" id="viewSeg" role="group" aria-label="Preview view">
+    <button data-view="both"><svg><use href="#i-both"/></svg><span>Both</span></button>
+    <button data-view="laptop"><svg><use href="#i-laptop"/></svg><span>Laptop</span></button>
+    <button data-view="mobile"><svg><use href="#i-phone"/></svg><span>Phone</span></button>
+  </div>
+  <div class="actions">
+    <button class="btn" id="focusBtn" aria-pressed="false" title="Preview only (F)">Full preview</button>
+    <button class="icon" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg><use href="#i-undo"/></svg></button>
+    <button class="icon" id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg><use href="#i-redo"/></svg></button>
+    <details class="dl" id="dlMenu"><summary class="btn primary" aria-label="Download"><svg><use href="#i-down"/></svg><span>Download</span></summary><div class="export">
+      <div class="sheethead"><strong>Download wallpaper</strong><button type="button" id="dlClose" aria-label="Close">✕</button></div>
+      <div class="pick" id="dlPick" role="group" aria-label="Device"><button type="button" data-dev="mobile"><svg><use href="#i-phone"/></svg>Phone</button><button type="button" data-dev="laptop"><svg><use href="#i-laptop"/></svg>Laptop</button><button type="button" data-dev="both">Both</button></div>
+      <div id="dlSizes"></div>
+      <div class="dlfoot"><button type="button" class="btn primary" id="dlGo"><svg><use href="#i-down"/></svg><span></span></button></div>
+      <div hidden><select id="resL" aria-label="Laptop size"><option value="3840x2160">4K (3840×2160)</option><option value="2880x1800">2880×1800</option><option value="2560x1440">2K (2560×1440)</option><option value="1920x1080">Full HD (1920×1080)</option><option value="1366x768">1366×768</option></select><select id="resM" aria-label="Mobile size"><option value="2160x4800">4K (2160×4800)</option><option value="2160x3840">4K 16:9 (2160×3840)</option><option value="1440x3200">2K (1440×3200)</option><option value="1290x2796">1290×2796</option><option value="1170x2532">1170×2532</option><option value="1080x2400">Full HD+ (1080×2400)</option><option value="1080x1920">Full HD (1080×1920)</option></select><button id="dlL"></button><button id="dlM"></button><button id="dlBoth"></button></div>
+    </div>
+  </details>
+    <div class="seg" id="modeSeg" role="group" aria-label="Wallpaper theme"><button data-mode="dark">Dark</button><button data-mode="light">Light</button></div>
+  </div>
+</header>
+
+<main class="app">
+  <section class="work" aria-label="Preview">
+    <div class="canvasarea" id="stage">
+      <figure class="laptop">
+        <div class="screen"><canvas id="cvL" aria-label="Laptop wallpaper preview"></canvas>
+          <div class="overlay ov-l" aria-hidden="true"><i class="bar"></i><i class="dock"></i></div></div>
+        <div class="foot"></div>
+        <figcaption id="capL"></figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="screen"><canvas id="cvM" aria-label="Mobile wallpaper preview"></canvas>
+          <div class="overlay ov-m" aria-hidden="true"><span class="date">Tuesday, 22</span><span class="clock">9:41</span><i class="pill"></i></div></div>
+        <figcaption id="capM"></figcaption>
+      </figure>
+    </div>
+
+    <div class="pagebar">
+      <label class="switch"><input type="checkbox" id="guides"><i></i>Screen guides</label>
+      <button class="btn" id="favBtn" aria-pressed="false">☆ Favourite</button>
+      <button class="btn" id="surprise">Surprise me</button>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Editor section"><button data-tab="tpl"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Templates</button><button data-tab="text"><svg viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg>Text</button><button data-tab="lib"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Quotes</button><button data-tab="design"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Style</button><button data-tab="color"><svg viewBox="0 0 24 24"><path d="M12 3s7 7 7 11a7 7 0 0 1-14 0c0-4 7-11 7-11z"/></svg>Colors</button></nav>
+  <aside class="inspector" aria-label="Editor">
+    <div class="pane" data-pane="text">
+      <section class="block">
+        <div class="editorbox">
+          <div class="toolbar" id="toolbar" role="toolbar" aria-label="Formatting">
+            <button data-wrap="{{}}" class="colorword" id="colorBtn" aria-expanded="false" aria-controls="colorbar" title="Color selected words"><b>A</b>Color</button>
+            <button data-wrap="**" title="Bold (Ctrl+B)"><b>B</b></button>
+            <button data-wrap="_" title="Italic (Ctrl+I)"><em>I</em></button>
+            <button data-wrap="~~" title="Strikethrough" aria-label="Strikethrough"><svg><use href="#i-strike"/></svg></button>
+            <button data-wrap="==" title="Highlight" aria-label="Highlight"><svg><use href="#i-mark"/></svg></button>
+            <button data-wrap="`" title="Inline code" aria-label="Inline code"><svg><use href="#i-code"/></svg></button>
+            <i></i>
+            <button data-line="## " title="Heading" aria-label="Heading"><svg><use href="#i-head"/></svg></button>
+            <button data-line="- " title="List" aria-label="List"><svg><use href="#i-list"/></svg></button>
+            <button data-line="- [ ] " title="Checklist" aria-label="Checklist"><svg><use href="#i-task"/></svg></button>
+            <button data-line="> " title="Quote block" aria-label="Quote block"><svg><use href="#i-quote"/></svg></button>
+            <button data-block="code" title="Code block" aria-label="Code block"><svg><use href="#i-block"/></svg></button>
+          </div>
+          <div class="colorbar" id="colorbar" role="group" aria-label="Word color" hidden></div>
+          <textarea id="text" rows="9" spellcheck="false" aria-label="Wallpaper text" placeholder="Write your line here…"></textarea>
+          <p class="note hint">Select words, tap Color, then pick any color.</p>
+          <div class="callouts" id="callouts">
+            <span>Callout</span>
+            <button data-block="NOTE" style="--c:#4c8dff">Note</button>
+            <button data-block="TIP" style="--c:#2faa6c">Tip</button>
+            <button data-block="WARNING" style="--c:#d99426">Warning</button>
+          </div>
+        </div>
+      </section>
+      <section class="block">
+        <label class="field">Author / sign<input type="text" id="author" placeholder="Leave empty to hide"></label>
+        <label class="switch"><input type="checkbox" id="marks"><i></i>Add “ ” around text</label>
+      </section>
+      <details class="block help">
+        <summary>Markdown help</summary>
+        <pre>**bold**   _italic_   ~~cut~~
+==highlight==   `code`
+# Heading   ## Small heading
+- list      - [x] done
+&gt; quote
+
+&gt; [!NOTE]
+&gt; TIP, WARNING, IMPORTANT, CAUTION
+
+```python
+print("language name on top")
+```</pre>
+      </details>
+    </div>
+
+    <div class="pane" data-pane="design">
+      <section class="block">
+        <h3>Font</h3>
+        <select id="fonts" aria-label="Font"></select>
+      </section>
+      <section class="block">
+        <h3>Typography</h3>
+        <div class="row">
+          <div class="seg"><button id="bold" aria-pressed="false" title="Bold"><b>B</b></button><button id="italic" aria-pressed="false" title="Italic"><em>I</em></button></div>
+          <div class="seg grow" id="alignSeg" role="group" aria-label="Alignment">
+            <button data-align="left" title="Left" aria-label="Left"><svg><use href="#i-left"/></svg></button>
+            <button data-align="center" title="Center" aria-label="Center"><svg><use href="#i-center"/></svg></button>
+            <button data-align="right" title="Right" aria-label="Right"><svg><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <label class="range">Text size <output id="o-sizeK"></output><input type="range" id="sizeK" min="0.5" max="2" step="0.05"></label>
+        <label class="range">Line gap <output id="o-lh"></output><input type="range" id="lh" min="0.9" max="2.2" step="0.05"></label>
+        <label class="range">Letter gap <output id="o-ls"></output><input type="range" id="ls" min="-0.05" max="0.15" step="0.005"></label>
+        <label class="range">Text width <output id="o-widthK"></output><input type="range" id="widthK" min="0.5" max="1.8" step="0.05"></label>
+      </section>
+      
+      <section class="block">
+        <h3>Effects</h3>
+        <div class="two">
+          <label class="field">Texture<select id="tex"><option value="none">Plain</option><option value="grain">Grain</option><option value="dots">Dots</option><option value="grid">Grid</option><option value="lines">Lines</option><option value="diagonal">Diagonal</option><option value="checks">Checks</option><option value="plus">Plus marks</option><option value="waves">Waves</option><option value="stars">Starry sky</option><option value="circles">Circles</option><option value="rays">Sun rays</option><option value="glow">Color glow</option><option value="gradient">Gradient</option><option value="vignette">Vignette</option></select></label>
+          <label class="field">Decoration<select id="decor">
+            <option value="none">None</option><option value="grunge">Grunge stamp</option><option value="dot">Dot</option><option value="vrule">Side line</option><option value="underline">Hand underline</option>
+            <option value="cursor">Cursor</option><option value="ruled">Notebook lines</option><option value="marker">Marker</option><option value="ornament">Small dash</option>
+            <option value="frame">Frame</option><option value="bigquote">Big quote mark</option><option value="goldquote">Golden quote mark</option><option value="split">Separate author</option>
+            <option value="margin">Margin line</option><option value="firstbig">Big first line</option><option value="wall">3D wall letters</option>
+          <option value="candle">Candle</option><option value="corners">Corners</option><option value="dframe">Double frame</option><option value="bars">Top & bottom bars</option><option value="sun">Sun</option><option value="moon">Moon</option><option value="rings">Corner rings</option><option value="band">Corner stripes</option><option value="mountains">Mountains</option></select></label>
+        </div>
+      </section>
+      <section class="block">
+        <div class="blockhead"><h3>Position</h3><button class="link" id="centerPos">Reset</button></div>
+        <div class="seg full" id="devSeg" role="group" aria-label="Device"><button data-dev="laptop">Laptop</button><button data-dev="mobile">Mobile</button></div>
+        <label class="range">Left / right <output id="o-x"></output><input type="range" id="x" min="-0.45" max="0.45" step="0.005"></label>
+        <label class="range">Up / down <output id="o-y"></output><input type="range" id="y" min="-0.45" max="0.45" step="0.005"></label>
+        <p class="note">With a mouse, you can also drag the text on the preview.</p>
+      </section>
+    </div>
+
+    <div class="pane library" data-pane="tpl">
+    <div class="libhead"><h2>Templates</h2><span id="count"></span></div>
+    <input type="search" id="tsearch" placeholder="Search" aria-label="Template search">
+    <select id="cats" aria-label="Category"></select>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+
+  <div class="pane" data-pane="color">
+      <section class="block"><h3>Your photo</h3><label class="upload"><input type="file" id="photo" accept="image/*" aria-label="Background photo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><span><b id="photoName">Add a photo</b><small>Used as the wallpaper background</small></span></label><button class="btn" id="noPhoto" hidden>Remove photo</button></section><section class="block">
+        <h3>Themes</h3>
+        <div class="palettes" id="palettes"></div>
+        <div class="field">Page<div class="swatches" id="sw-bgColor"></div></div>
+        
+        <div class="field">Text<div class="swatches" id="sw-textColor"></div></div>
+        <div class="field">Accent (line, mark, highlight)<div class="swatches" id="sw-accent"></div></div>
+      </section></div>
+
+    <div class="pane" data-pane="lib">
+      <section class="block stick">
+        <input type="search" id="qsearch" placeholder="Search quote or author" aria-label="Quote search">
+        <div class="chips" id="qchips" role="group" aria-label="Quote language"></div>
+      </section>
+      <section class="block"><button class="btn" id="nextQuote">Next quote</button></section>
+      <div class="list" id="qlist"></div>
+    </div>
+
+    <footer class="inspfoot"><button class="link" id="reset">Reset this template</button><span id="saved">Auto-saved in browser</span></footer>
+  </aside>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <p id="mTitle">Long-press (or right-click) the image to save it.</p>
+    <img id="mImg" alt="Finished wallpaper">
+    <button class="btn" id="mClose">Close</button>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
