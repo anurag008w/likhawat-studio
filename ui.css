@@ -200,7 +200,7 @@
 .brand img{flex:none;border-radius:8px}
 .pagebar .btn{max-width:220px}
 @media (max-width:900px){
- .canvasarea{height:40vh;min-height:270px}
+ .canvasarea{height:56vh;min-height:330px;max-height:620px}
  .thumbs{gap:12px}
  .thumbs.tall{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 }

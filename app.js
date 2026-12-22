@@ -77,12 +77,12 @@
 
   function fitStage() {
     const stage = $('#stage'), [lw, lh] = size(S.resL), [mw, mh] = size(S.resM);
-    const narrow = window.innerWidth <= 780;
-    const pad = narrow ? 24 : 40, gap = narrow ? 14 : 28, lapChrome = narrow ? 24 : 50, phChrome = narrow ? 6 : 10;
-    const availW = stage.clientWidth - pad, availH = stage.clientHeight - pad - (narrow ? 64 : 100);
+    const narrow = window.innerWidth <= 900;
+    const pad = narrow ? 18 : 40, gap = narrow ? 12 : 28, lapChrome = narrow ? 24 : 50, phChrome = narrow ? 6 : 10;
+    const availW = stage.clientWidth - pad, availH = stage.clientHeight - pad - (narrow ? 46 : 100);
     const showL = S.view !== 'mobile', showM = S.view !== 'laptop';
     $('.laptop').hidden = !showL; $('.phone').hidden = !showM;
-    let ph = Math.max(100, Math.min(availH, 640)), lapH = showM ? ph * .7 : Math.min(availH, 640);
+    let ph = Math.max(120, Math.min(availH, 720)), lapH = showM ? ph * (narrow ? .62 : .7) : Math.min(availH, 720);
     const need = (showL ? lapH * lw / lh + lapChrome : 0) + (showM ? ph * mw / mh + phChrome : 0) + (showL && showM ? gap : 0);
     if (need > availW) { const k = Math.max(.1, (availW - (showL ? lapChrome : 0) - (showM ? phChrome : 0) - (showL && showM ? gap : 0)) / (need - (showL ? lapChrome : 0) - (showM ? phChrome : 0) - (showL && showM ? gap : 0))); ph *= k; lapH *= k; }
     const L = $('.laptop .screen'), M = $('.phone .screen');
