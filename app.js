@@ -375,7 +375,7 @@
       pts.set(e.pointerId, { x:e.clientX, y:e.clientY });
       const s = zoomOf(c);
       if (pts.size === 1) {
-        if (e.pointerType === 'touch' || s.z > 1.001) drag = { x:e.clientX, y:e.clientY, sx:s.x, sy:s.y };
+        if (s.z > 1.001) drag = { x:e.clientX, y:e.clientY, sx:s.x, sy:s.y };
         else { const p = edit().pos[dev]; drag = { x:e.clientX, y:e.clientY, px:p.x, py:p.y, text:true }; S.dev = dev; }
       } else if (pts.size === 2) {
         const [a, b] = [...pts.values()];
