@@ -344,6 +344,9 @@
     if (s.z <= 1.001) { s.z = 1; s.x = 0; s.y = 0; }
     else { s.x = Math.min(0, Math.max(w - w * s.z, s.x)); s.y = Math.min(0, Math.max(h - h * s.z, s.y)); }
     cv.style.transform = s.z === 1 ? '' : `translate(${s.x}px,${s.y}px) scale(${s.z})`;
+    // screen guides bhi saath zoom hon, warna lines galat jagah dikhti hain
+    const ov = cv.parentElement.querySelector('.overlay');
+    if (ov) { ov.style.transform = cv.style.transform; ov.style.transformOrigin = '0 0'; }
     cv.classList.toggle('zoomed', s.z > 1.001);
     $('#zoomReset').hidden = !['#cvL','#cvM'].some(sel => zoomOf($(sel)).z > 1.001);
   }
@@ -507,9 +510,11 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').hidden = true; });
 
   // ---------- start ----------
+  // reload ke baad photo memory me nahi hoti, to purana flag saaf kar do
+  if (!Render.photo) Object.values(S.edits).forEach(e => { if (e && e.photo) delete e.photo; });
   const redrawAll = () => { fitStage(); buildThumbs(); draw(); };
   buildThumbs(); sync(); fitStage(); draw(); commit();
-  new ResizeObserver(() => { fitStage(); draw(); }).observe($('#stage'));
+  new ResizeObserver(() => { fitStage(); ['#cvL','#cvM'].forEach(sel => applyZoom($(sel))); draw(); }).observe($('#stage'));
   Promise.all([...document.fonts].map(f => f.load().catch(() => {}))).then(redrawAll);
   document.fonts.addEventListener('loadingdone', () => draw());
 })();
