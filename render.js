@@ -415,6 +415,9 @@ window.Render = (() => {
       return parts.map(word => ({ word, color:l.color }));
     });
     if (!lines.length) return;
+    // grunge bhi position follow kare (drag se text hilta hai), default par kuch nahi badalta
+    const offG = (cfg.pos && cfg.pos[mob ? 'mobile' : 'laptop']) || { x:0, y:0 };
+    const dx = (offG.x || 0) * W, dy = (offG.y || 0) * H;
     const weight = /[\u0900-\u097F]/.test(cfg.text) ? 800 : 400; // Hindi bhi mota dikhe
     const font = s => `${weight} ${s}px "Anton", "Noto Sans Devanagari", Impact, sans-serif`;
     ctx.font = font(100);
@@ -429,7 +432,7 @@ window.Render = (() => {
       ctx.font = font(s);
       const w = ctx.measureText(l.word).width + s * .44, h = s * 1.14;
       ctx.save();
-      ctx.translate(W / 2 + (i % 2 ? -1 : 1) * s * .09, top + step * (i + .5));
+      ctx.translate(W / 2 + (i % 2 ? -1 : 1) * s * .09 + dx, top + step * (i + .5) + dy);
       ctx.rotate((rnd() - .5) * .035);
       ctx.fillStyle = color; ctx.beginPath();
       const n = 36, j = () => (rnd() - .5) * s * .09;
@@ -454,7 +457,7 @@ window.Render = (() => {
       const a = Math.max(26 * u, s * .4);
       ctx.font = `700 ${a}px "Manrope", "Noto Sans Devanagari", sans-serif`;
       ctx.fillStyle = colors.text;
-      ctx.fillText('— ' + cfg.author, W / 2, top + step * lines.length + Math.max(s * .55, a * 1.6));
+      ctx.fillText('— ' + cfg.author, W / 2 + dx, top + step * lines.length + Math.max(s * .55, a * 1.6) + dy);
     }
   }
 
