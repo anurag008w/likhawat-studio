@@ -63,8 +63,11 @@
   const size = s => s.split('x').map(Number);
 
   // ---------- preview ----------
-  function paint(canvas, W, H, cssW, cfg, device) {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+  function paint(canvas, W, H, cssW, cfg, device, scale = 1) {
+    const base = Math.min(2, window.devicePixelRatio || 1);
+    // zoom par bitmap bhi usi scale par dobara render hota hai, isliye type sharp rehti hai
+    const cap = Math.max(base, Math.sqrt(16e6 / Math.max(1, cssW * cssW * H / W)));
+    const dpr = Math.min(base * scale, cap);
     const pw = Math.max(1, Math.round(cssW * dpr)), ph = Math.round(pw * H / W);
     if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
     const ctx = canvas.getContext('2d');
@@ -94,8 +97,8 @@
     raf = requestAnimationFrame(() => {
       const cfg = config(S.tpl);
       const [lw, lh] = size(S.resL), [mw, mh] = size(S.resM);
-      paint($('#cvL'), lw, lh, parseFloat($('.laptop .screen').style.width), cfg, 'laptop');
-      paint($('#cvM'), mw, mh, parseFloat($('.phone .screen').style.width), cfg, 'mobile');
+      paint($('#cvL'), lw, lh, parseFloat($('.laptop .screen').style.width), cfg, 'laptop', zoomOf($('#cvL')).z);
+      paint($('#cvM'), mw, mh, parseFloat($('.phone .screen').style.width), cfg, 'mobile', zoomOf($('#cvM')).z);
       const t = $(`.thumb[data-id="${S.tpl}"] canvas`);
       if (t) thumb(t, cfg);
     });
@@ -331,22 +334,88 @@
     if (k === 'z' || k === 'y') { e.preventDefault(); (k === 'y' || e.shiftKey) ? travel(future, past) : travel(past, future); }
   });
 
-  // drag to move (mouse / pen)
+  // ---------- zoom / pan ----------
+  const ZOOM = new WeakMap(), MAXZ = 5;
+  const zoomOf = cv => { let s = ZOOM.get(cv); if (!s) { s = { z:1, x:0, y:0 }; ZOOM.set(cv, s); } return s; };
+  let sharpTimer;
+  const sharpSoon = () => { clearTimeout(sharpTimer); sharpTimer = setTimeout(draw, 90); };
+  function applyZoom(cv) {
+    const s = zoomOf(cv), w = cv.clientWidth, h = cv.clientHeight;
+    if (s.z <= 1.001) { s.z = 1; s.x = 0; s.y = 0; }
+    else { s.x = Math.min(0, Math.max(w - w * s.z, s.x)); s.y = Math.min(0, Math.max(h - h * s.z, s.y)); }
+    cv.style.transform = s.z === 1 ? '' : `translate(${s.x}px,${s.y}px) scale(${s.z})`;
+    cv.classList.toggle('zoomed', s.z > 1.001);
+    $('#zoomReset').hidden = !['#cvL','#cvM'].some(sel => zoomOf($(sel)).z > 1.001);
+  }
+  function zoomAt(cv, factor, sx, sy) {
+    const s = zoomOf(cv), z0 = s.z, z1 = Math.max(1, Math.min(MAXZ, z0 * factor));
+    if (Math.abs(z1 - z0) < 1e-4) return;
+    const lx = (sx - s.x) / z0, ly = (sy - s.y) / z0;
+    s.z = z1; s.x = sx - lx * z1; s.y = sy - ly * z1;
+    applyZoom(cv); sharpSoon();
+  }
+  function resetZoom(cv) { const s = zoomOf(cv); s.z = 1; s.x = 0; s.y = 0; applyZoom(cv); sharpSoon(); }
+  function resetAllZoom() { ['#cvL','#cvM'].forEach(sel => resetZoom($(sel))); }
+  $('#zoomReset').onclick = resetAllZoom;
+
+  // drag: fit par text move, zoom par pan; touch par pinch
   [['#cvL','laptop'], ['#cvM','mobile']].forEach(([sel, dev]) => {
-    const c = $(sel); let start = null;
+    const c = $(sel), pts = new Map();
+    let drag = null, pinch = null;
+    const box = () => c.parentElement.getBoundingClientRect();
+    c.addEventListener('wheel', e => {
+      e.preventDefault();
+      const r = box();
+      zoomAt(c, Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0022)), e.clientX - r.left, e.clientY - r.top);
+    }, { passive:false });
+    c.addEventListener('dblclick', e => { e.preventDefault(); resetZoom(c); });
     c.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'touch') return;
-      const p = edit().pos[dev]; start = { x:e.clientX, y:e.clientY, px:p.x, py:p.y };
-      S.dev = dev; c.setPointerCapture(e.pointerId);
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      c.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, { x:e.clientX, y:e.clientY });
+      const s = zoomOf(c);
+      if (pts.size === 1) {
+        if (e.pointerType === 'touch' || s.z > 1.001) drag = { x:e.clientX, y:e.clientY, sx:s.x, sy:s.y };
+        else { const p = edit().pos[dev]; drag = { x:e.clientX, y:e.clientY, px:p.x, py:p.y, text:true }; S.dev = dev; }
+      } else if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+        drag = null;
+      }
     });
     c.addEventListener('pointermove', e => {
-      if (!start) return;
-      const r = c.getBoundingClientRect(), clamp = v => Math.max(-.45, Math.min(.45, v));
-      edit().pos[dev] = { x:clamp(start.px + (e.clientX - start.x) / r.width), y:clamp(start.py + (e.clientY - start.y) / r.height) };
-      syncPlace(); save(); draw();
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x:e.clientX, y:e.clientY });
+      const s = zoomOf(c), r = box();
+      if (pinch && pts.size >= 2) {
+        const [a, b] = [...pts.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        if (pinch.d > 0) zoomAt(c, d / pinch.d, mx - r.left, my - r.top);
+        s.x += mx - pinch.mx; s.y += my - pinch.my; applyZoom(c);
+        pinch = { d, mx, my };
+        return;
+      }
+      if (!drag) return;
+      if (drag.text) {
+        const rr = c.getBoundingClientRect(), clamp = v => Math.max(-.45, Math.min(.45, v));
+        edit().pos[dev] = { x:clamp(drag.px + (e.clientX - drag.x) / rr.width), y:clamp(drag.py + (e.clientY - drag.y) / rr.height) };
+        syncPlace(); save(); draw();
+      } else {
+        s.x = drag.sx + (e.clientX - drag.x); s.y = drag.sy + (e.clientY - drag.y);
+        applyZoom(c);
+      }
     });
-    ['pointerup','pointercancel'].forEach(n => c.addEventListener(n, () => start = null));
+    ['pointerup','pointercancel','pointerleave'].forEach(n => c.addEventListener(n, e => {
+      pts.delete(e.pointerId);
+      if (!pts.size) { drag = null; pinch = null; sharpSoon(); }
+      else if (pts.size === 1) {
+        pinch = null;
+        const p = [...pts.values()][0], s = zoomOf(c);
+        drag = { x:p.x, y:p.y, sx:s.x, sy:s.y };
+      }
+    }));
   });
+  addEventListener('resize', resetAllZoom);
 
   $('#guides').checked = S.guides; $('#stage').classList.toggle('guides', S.guides);
   $('#guides').onchange = e => { S.guides = e.target.checked; $('#stage').classList.toggle('guides', S.guides); save(); };
